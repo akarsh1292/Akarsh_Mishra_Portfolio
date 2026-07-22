@@ -200,6 +200,31 @@
   }
   .spec td.v{ font-size:14px; display:flex; flex-wrap:wrap; gap:8px; }
 
+  /* Projects */
+  .projects-grid{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  @media (max-width:760px){ .projects-grid{ grid-template-columns:1fr; } }
+  .proj-card{
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:var(--card);
+    overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .proj-head{
+    padding:14px 18px;
+    border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+    background:var(--paper-2);
+  }
+  .proj-head .kind{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px; letter-spacing:0.05em; color:var(--muted); text-transform:uppercase;
+  }
+  .proj-body{ padding:18px; display:flex; flex-direction:column; gap:12px; flex:1; }
+  .proj-body h3{ font-size:1.15rem; font-family:'Fraunces', serif; font-weight:600; }
+  .proj-body p{ font-size:13.5px; color:#2b2f33; }
+  .proj-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:6px; }
+
   /* Experience — log entries */
   .log{ display:flex; flex-direction:column; gap:34px; }
   .entry{ display:grid; grid-template-columns: 170px 1fr; gap:20px; }
@@ -252,6 +277,7 @@
       <a href="#profile">Profile</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
       <a href="#education">Education</a>
       <a href="#certifications">Certifications</a>
       <a href="#contact">Contact</a>
@@ -276,7 +302,11 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h4l2 6-3 2a12 12 0 006 6l2-3 6 2v4a2 2 0 01-2 2C10 23 1 14 1 6a2 2 0 012-2z"/></svg>
         +91-8115444411
       </a>
-      <a class="pill" href="https://linkedin.com/in/your-linkedin" target="_blank" rel="noopener">
+      <a class="pill" href="https://akarsh1292.github.io/Akarsh_Mishra_Portfolio/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18 15 15 0 010-18z"/></svg>
+        Portfolio
+      </a>
+      <a class="pill" href="https://www.linkedin.com/in/akarsh-mishra-3980a1211" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-5M12 11c0-1.5 3-2 3 .5v4.5"/></svg>
         LinkedIn
       </a>
@@ -386,8 +416,38 @@
     </div>
   </section>
 
+  <section id="projects">
+    <div class="sec-head"><span class="sec-num">§ 04</span><h2>Projects</h2></div>
+    <div class="projects-grid">
+      <div class="proj-card">
+        <div class="proj-head">
+          <span class="kind">Web App · Full Stack</span>
+        </div>
+        <div class="proj-body">
+          <h3>ExamSphere</h3>
+          <p>An enterprise-grade online assessment and examination platform enabling candidates to securely attempt tests through an intuitive web interface. The centerpiece is an interactive question navigation panel — showing every question number alongside its attempted/unattempted status and letting candidates jump between questions instantly. React.js and Redux.js drive the responsive front end and state management, while Spring Boot microservices expose the REST APIs behind question retrieval, answer submission, and exam workflow management, backed by MySQL for persistent storage.</p>
+          <div class="proj-tags">
+            <span class="chip">React.js</span><span class="chip">Redux.js</span><span class="chip">Spring Boot</span><span class="chip">Microservices</span><span class="chip">REST APIs</span><span class="chip">MySQL</span>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-head">
+          <span class="kind">AI · Chatbot</span>
+        </div>
+        <div class="proj-body">
+          <h3>Nova</h3>
+          <p>A RAG-enabled Telegram assistant that goes beyond plain chat completion. Nova integrates the Telegram Bot API with OpenAI's LLMs, but before generating a reply, it runs a retrieval-augmented generation pipeline — converting queries into vector embeddings, running a semantic similarity search against a custom knowledge base, and injecting the most relevant context into the prompt. That grounding reduces hallucinations and keeps answers domain-specific, on top of a modular backend built for error handling and scalable deployment.</p>
+          <div class="proj-tags">
+            <span class="chip">Python</span><span class="chip">OpenAI API</span><span class="chip">Telegram Bot API</span><span class="chip">RAG</span><span class="chip">Vector Database</span><span class="chip">LLM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="education">
-    <div class="sec-head"><span class="sec-num">§ 04</span><h2>Education & Awards</h2></div>
+    <div class="sec-head"><span class="sec-num">§ 05</span><h2>Education & Awards</h2></div>
     <div class="grid2">
       <div>
         <div class="edu-item">
@@ -419,7 +479,7 @@
   </section>
 
   <section id="certifications">
-    <div class="sec-head"><span class="sec-num">§ 05</span><h2>Certifications</h2></div>
+    <div class="sec-head"><span class="sec-num">§ 06</span><h2>Certifications</h2></div>
     <ul class="plain">
       <li>AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents — Ligency (Instructor: Ed Donner)</li>
       <li>Generative AI for Beginners — Aakriti E-Learning Academy</li>
@@ -433,7 +493,7 @@
     <div class="big">Building full stack systems, one layer at a time.</div>
     <div class="foot-row">
       <a class="pill" href="mailto:akarsh1292@gmail.com">Say hello →</a>
-      <span class="copy">Akarsh Mishra · Noida, Uttar Pradesh</span>
+      <span class="copy">Akarsh Mishra · Meerut, Uttar Pradesh</span>
     </div>
   </footer>
 
